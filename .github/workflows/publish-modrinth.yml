@@ -9,135 +9,203 @@ permissions:
   contents: read
 
 jobs:
-  build-and-publish:
+  release-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - name: Define release matrix
+        id: set-matrix
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/release-matrix.json" <<'JSON'
+          {
+            "include": [
+              {
+                "project": "Fov-changer-Fabric",
+                "loader": "fabric",
+                "minecraft": "1.21.1",
+                "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11\n26.1\n26.1.1\n26.1.2\n26.2\n26.3",
+                "java": 21,
+                "gradle": "8.11.1"
+              },
+              {
+                "project": "Fov-changer-Quilt",
+                "loader": "quilt",
+                "minecraft": "1.21.1",
+                "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11\n26.1\n26.1.1\n26.1.2\n26.2\n26.3",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-NeoForge",
+                "loader": "neoforge",
+                "minecraft": "1.21.1",
+                "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11\n26.1\n26.1.1\n26.1.2\n26.2\n26.3",
+                "java": 21,
+                "gradle": "9.2.1"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.1",
+                "loader": "forge",
+                "minecraft": "1.21.1",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.3",
+                "loader": "forge",
+                "minecraft": "1.21.3",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.4",
+                "loader": "forge",
+                "minecraft": "1.21.4",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.5",
+                "loader": "forge",
+                "minecraft": "1.21.5",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.6",
+                "loader": "forge",
+                "minecraft": "1.21.6",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.7",
+                "loader": "forge",
+                "minecraft": "1.21.7",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.8",
+                "loader": "forge",
+                "minecraft": "1.21.8",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.9",
+                "loader": "forge",
+                "minecraft": "1.21.9",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.10",
+                "loader": "forge",
+                "minecraft": "1.21.10",
+                "java": 21,
+                "gradle": "8.8"
+              },
+              {
+                "project": "Fov-changer-Forge/1.21.11",
+                "loader": "forge",
+                "minecraft": "1.21.11",
+                "java": 21,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.1",
+                "loader": "forge",
+                "minecraft": "26.1",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.1.1",
+                "loader": "forge",
+                "minecraft": "26.1.1",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.1.2",
+                "loader": "forge",
+                "minecraft": "26.1.2",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.2",
+                "loader": "forge",
+                "minecraft": "26.2",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.3",
+                "loader": "forge",
+                "minecraft": "26.3",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.4",
+                "loader": "forge",
+                "minecraft": "26.4",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Forge/26.4.1",
+                "loader": "forge",
+                "minecraft": "26.4.1",
+                "java": 25,
+                "gradle": "9.3.0"
+              },
+              {
+                "project": "Fov-changer-Fabric/26x",
+                "loader": "fabric",
+                "minecraft": "26.4",
+                "java": 25,
+                "gradle": "9.9.0"
+              },
+              {
+                "project": "Fov-changer-Fabric/26x",
+                "loader": "fabric",
+                "minecraft": "26.4.1",
+                "java": 25,
+                "gradle": "9.9.0"
+              },
+              {
+                "project": "Fov-changer-NeoForge/26x",
+                "loader": "neoforge",
+                "minecraft": "26.4",
+                "neo_version": "26.4.0.25-beta",
+                "java": 25,
+                "gradle": "9.9.0"
+              },
+              {
+                "project": "Fov-changer-NeoForge/26x",
+                "loader": "neoforge",
+                "minecraft": "26.4.1",
+                "neo_version": "26.4.1.4-beta",
+                "java": 25,
+                "gradle": "9.9.0"
+              }
+            ]
+          }
+          JSON
+          echo "matrix=$(jq -c . "$RUNNER_TEMP/release-matrix.json")" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: release-matrix
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 4
-      matrix:
-        include:
-          - project: Fov-changer-Fabric
-            loader: fabric
-            minecraft: "1.21.1"
-            java: 21
-            gradle: "8.11.1"
-          - project: Fov-changer-Quilt
-            loader: quilt
-            minecraft: "1.21.1"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-NeoForge
-            loader: neoforge
-            minecraft: "1.21.1"
-            java: 21
-            gradle: "9.2.1"
-          - project: Fov-changer-Forge/1.21.1
-            loader: forge
-            minecraft: "1.21.1"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.3
-            loader: forge
-            minecraft: "1.21.3"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.4
-            loader: forge
-            minecraft: "1.21.4"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.5
-            loader: forge
-            minecraft: "1.21.5"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.6
-            loader: forge
-            minecraft: "1.21.6"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.7
-            loader: forge
-            minecraft: "1.21.7"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.8
-            loader: forge
-            minecraft: "1.21.8"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.9
-            loader: forge
-            minecraft: "1.21.9"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.10
-            loader: forge
-            minecraft: "1.21.10"
-            java: 21
-            gradle: "8.8"
-          - project: Fov-changer-Forge/1.21.11
-            loader: forge
-            minecraft: "1.21.11"
-            java: 21
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.1
-            loader: forge
-            minecraft: "26.1"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.1.1
-            loader: forge
-            minecraft: "26.1.1"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.1.2
-            loader: forge
-            minecraft: "26.1.2"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.2
-            loader: forge
-            minecraft: "26.2"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.3
-            loader: forge
-            minecraft: "26.3"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.4
-            loader: forge
-            minecraft: "26.4"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Forge/26.4.1
-            loader: forge
-            minecraft: "26.4.1"
-            java: 25
-            gradle: "9.3.0"
-          - project: Fov-changer-Fabric/26x
-            loader: fabric
-            minecraft: "26.4"
-            java: 25
-            gradle: "9.9.0"
-          - project: Fov-changer-Fabric/26x
-            loader: fabric
-            minecraft: "26.4.1"
-            java: 25
-            gradle: "9.9.0"
-          - project: Fov-changer-NeoForge/26x
-            loader: neoforge
-            minecraft: "26.4"
-            neo_version: "26.4.0.25-beta"
-            java: 25
-            gradle: "9.9.0"
-          - project: Fov-changer-NeoForge/26x
-            loader: neoforge
-            minecraft: "26.4.1"
-            neo_version: "26.4.1.4-beta"
-            java: 25
-            gradle: "9.9.0"
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.release-matrix.outputs.matrix) }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -153,29 +221,106 @@ jobs:
         with:
           gradle-version: ${{ matrix.gradle }}
 
+      - name: Set release version
+        id: release
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Build mod
         working-directory: ${{ matrix.project }}
         shell: bash
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          echo "RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
-          gradle_args=("-Pmod_version=$VERSION" "-Pminecraft_version=${{ matrix.minecraft }}")
+          gradle_args=("-Pmod_version=${{ steps.release.outputs.version }}" "-Pminecraft_version=${{ matrix.minecraft }}")
           if [ -n "${{ matrix.neo_version }}" ]; then
             gradle_args+=("-Pneo_version=${{ matrix.neo_version }}")
           fi
           gradle build "${gradle_args[@]}"
 
+      - name: Save mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-${{ matrix.loader }}-${{ matrix.minecraft }}
+          path: ${{ matrix.project }}/build/libs/Fov-changer-${{ steps.release.outputs.version }}.jar
+          if-no-files-found: error
+          retention-days: 1
+
+  delete-existing-versions:
+    needs: build
+    if: github.ref_name == 'v2.1.3'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate token and delete existing 2.1.3 versions
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: ${MODRINTH_TOKEN}" \
+            https://api.modrinth.com/v2/user \
+            -o /dev/null
+
+          versions_file="$RUNNER_TEMP/modrinth-versions.json"
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: ${MODRINTH_TOKEN}" \
+            https://api.modrinth.com/v2/project/HS2YOpIX/version \
+            -o "$versions_file"
+
+          jq -e 'type == "array"' "$versions_file" > /dev/null
+          version_ids="$(jq -r '.[] | select(.version_number == "2.1.3" or ((.version_number // "") | startswith("2.1.3+"))) | .id' "$versions_file")"
+          count="$(printf '%s\n' "$version_ids" | sed '/^$/d' | wc -l | tr -d ' ')"
+          echo "Deleting $count existing 2.1.3 version(s)."
+
+          while IFS= read -r version_id; do
+            [ -n "$version_id" ] || continue
+            curl --fail-with-body --silent --show-error \
+              -X DELETE \
+              -H "Authorization: ${MODRINTH_TOKEN}" \
+              "https://api.modrinth.com/v2/version/${version_id}" \
+              -o /dev/null
+          done <<< "$version_ids"
+
+  publish:
+    needs:
+      - release-matrix
+      - build
+      - delete-existing-versions
+    if: >-
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.delete-existing-versions.result == 'success' ||
+      needs.delete-existing-versions.result == 'skipped')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.release-matrix.outputs.matrix) }}
+    steps:
+      - name: Download mod JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: mod-${{ matrix.loader }}-${{ matrix.minecraft }}
+          path: publish-artifact
+
+      - name: Set release version
+        id: release
+        shell: bash
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
       - name: Publish to Modrinth
         uses: Kira-NT/mc-publish@v3
         with:
-          files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          files: publish-artifact/Fov-changer-${{ steps.release.outputs.version }}.jar
           modrinth-id: HS2YOpIX
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          name: Fov-Changer ${{ env.RELEASE_VERSION }} (${{ matrix.loader }} / Minecraft ${{ matrix.minecraft }})
-          version: ${{ env.RELEASE_VERSION }}+${{ matrix.loader }}-${{ matrix.minecraft }}
+          name: Fov-Changer ${{ steps.release.outputs.version }} (${{ matrix.loader }} / Minecraft ${{ matrix.minecraft }})
+          version: ${{ steps.release.outputs.version }}+${{ matrix.loader }}-${{ matrix.minecraft }}
           version-type: release
           loaders: ${{ matrix.loader }}
-          game-versions: ${{ matrix.minecraft }}
+          game-versions: ${{ matrix.game_versions || matrix.minecraft }}
           changelog: |
-            FOV range now supports values from 1 to 200.
-            Adds dedicated builds for Minecraft 26.4 and 26.4.1.
+            FOV range supports values from 1 to 200.
+            Fabric, NeoForge, and Quilt include the same intermediate Minecraft versions as the previous release.
+            Dedicated Fabric and NeoForge builds support Minecraft 26.4 and 26.4.1.
