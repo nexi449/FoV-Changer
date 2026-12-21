@@ -1,0 +1,155 @@
+name: Publish to Modrinth
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - project: Fov-changer-Fabric
+            loader: fabric
+            minecraft: "1.21.1"
+            java: 21
+            gradle: "8.11.1"
+          - project: Fov-changer-Quilt
+            loader: quilt
+            minecraft: "1.21.1"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-NeoForge
+            loader: neoforge
+            minecraft: "1.21.1"
+            java: 21
+            gradle: "9.2.1"
+          - project: Fov-changer-Forge/1.21.1
+            loader: forge
+            minecraft: "1.21.1"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.3
+            loader: forge
+            minecraft: "1.21.3"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.4
+            loader: forge
+            minecraft: "1.21.4"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.5
+            loader: forge
+            minecraft: "1.21.5"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.6
+            loader: forge
+            minecraft: "1.21.6"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.7
+            loader: forge
+            minecraft: "1.21.7"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.8
+            loader: forge
+            minecraft: "1.21.8"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.9
+            loader: forge
+            minecraft: "1.21.9"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.10
+            loader: forge
+            minecraft: "1.21.10"
+            java: 21
+            gradle: "8.8"
+          - project: Fov-changer-Forge/1.21.11
+            loader: forge
+            minecraft: "1.21.11"
+            java: 21
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.1
+            loader: forge
+            minecraft: "26.1"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.1.1
+            loader: forge
+            minecraft: "26.1.1"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.1.2
+            loader: forge
+            minecraft: "26.1.2"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.2
+            loader: forge
+            minecraft: "26.2"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.3
+            loader: forge
+            minecraft: "26.3"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.4
+            loader: forge
+            minecraft: "26.4"
+            java: 25
+            gradle: "9.3.0"
+          - project: Fov-changer-Forge/26.4.1
+            loader: forge
+            minecraft: "26.4.1"
+            java: 25
+            gradle: "9.3.0"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle ${{ matrix.gradle }}
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ matrix.gradle }}
+
+      - name: Build mod
+        working-directory: ${{ matrix.project }}
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          gradle build "-Pmod_version=$VERSION"
+
+      - name: Publish to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          modrinth-id: HS2YOpIX
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          name: Fov-Changer ${{ env.RELEASE_VERSION }} (${{ matrix.loader }} / Minecraft ${{ matrix.minecraft }})
+          version: ${{ env.RELEASE_VERSION }}+${{ matrix.loader }}-${{ matrix.minecraft }}
+          version-type: release
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.minecraft }}
+          changelog: |
+            FOV range now supports values from 1 to 200.
+            Adds dedicated Forge builds for Minecraft 26.4 and 26.4.1.

@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+clientSideOnly=true
+
+[[mods]]
+modId="custom_fov"
+version="${version}"
+displayName="Fov-Changer"
+authors="Damon"
+logoFile="assets/custom-fov/icon.png"
+description='''
+Expands the field of view range to values from 1 to 200.
+'''
+
+[[dependencies.custom_fov]]
+modId="forge"
+mandatory=true
+versionRange="[68,69)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.custom_fov]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.4.1,26.5)"
+ordering="NONE"
+side="CLIENT"

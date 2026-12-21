@@ -9,6 +9,11 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Pseudo
 @Mixin(GameOptions.class)
 public class MixinGameOptions {
+    @ModifyConstant(method = "<init>", constant = @Constant(intValue = 30))
+    private int minFovValueHook(int constant) {
+        return 1;
+    }
+
 	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 110))
     private int maxFovValueHook(int constant) {
         return 200;

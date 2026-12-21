@@ -1,0 +1,63 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+
+			mods {
+				"${project.mod_id}" {
+					source sourceSets.main
+				}
+			}
+		}
+
+		register('client')
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency(
+			"net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+	annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('META-INF/mods.toml') {
+		expand 'version': project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+jar {
+	manifest {
+		attributes 'MixinConfigs': 'custom-fov.mixins.json'
+	}
+	from(rootProject.file('..\\..\\LICENSE')) {
+		rename { "LICENSE-${project.base.archivesName.get()}" }
+	}
+}

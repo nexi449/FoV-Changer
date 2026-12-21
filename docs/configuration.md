@@ -6,4 +6,4 @@ Fov-Changer does not add a separate configuration screen or configuration file. 
 2. Select **Video Settings**.
 3. Adjust the **FOV** slider.
 
-The slider can reach **200**, compared with Minecraft's usual maximum of **110**. Choose a value that is comfortable for you; very high FOV values can make the image look distorted.
+The slider ranges from **1** to **200**, compared with Minecraft's usual range of **30** to **110**. Choose a value that is comfortable for you; very low or high FOV values can make the image look distorted.

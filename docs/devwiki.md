@@ -8,7 +8,7 @@ Fov-Changer is **ARR (All Rights Reserved)**. Access to source code or this tech
 
 ## What the mod changes
 
-Minecraft's client creates its FOV option with a numeric upper bound of `110`. Fov-Changer changes that bound to `200` while the client options are initialized. It does not replace the slider, introduce a second setting, or change a server-side value.
+Minecraft's client creates its FOV option with a numeric range of `30` to `110`. Fov-Changer changes that range to `1` to `200` while the client options are initialized. It does not replace the slider, introduce a second setting, or change a server-side value.
 
 The change is applied through a SpongePowered Mixin `@ModifyConstant` injection:
 
@@ -17,9 +17,14 @@ The change is applied through a SpongePowered Mixin `@ModifyConstant` injection:
 private int maxFovValueHook(int constant) {
     return 200;
 }
+
+@ModifyConstant(method = "<init>", constant = @Constant(intValue = 30))
+private int minFovValueHook(int constant) {
+    return 1;
+}
 ```
 
-The target is the options class used by the Minecraft version in that project:
+The mixins target both numeric bounds in the options class used by the Minecraft version in that project:
 
 | Loader/project | Target class | Source Mixin |
 | --- | --- | --- |
@@ -28,7 +33,7 @@ The target is the options class used by the Minecraft version in that project:
 | NeoForge | `net.minecraft.client.Options` | `MixinOptions` |
 | Forge | `net.minecraft.client.Options` | `MixinOptions` |
 
-The injection targets the constructor (`<init>`). Mixin finds the integer constant `110` in that method, passes it to the handler, and uses the returned `200` instead. This only changes the matching constant at the injection point; the mixin does not read or store a separate Fov-Changer preference.
+The injections target the constructor (`<init>`). Mixin finds the integer constants `30` and `110` in that method, passing them to handlers that return `1` and `200` respectively. This only changes the matching constants at the injection points; the mixin does not read or store a separate Fov-Changer preference.
 
 ## Loader entrypoints and registration
 
@@ -55,7 +60,7 @@ Forge has separate projects for each supported game version because Forge and Mi
 
 - `1.21.1`
 - `1.21.3` through `1.21.11`
-- `26.1`, `26.1.1`, `26.1.2`, `26.2`, and `26.3`
+- `26.1`, `26.1.1`, `26.1.2`, `26.2`, `26.3`, `26.4`, and `26.4.1`
 
 There is no Forge project for Minecraft `1.21.2` in the project. Each Forge version directory carries its own source and exact Minecraft/Forge dependency metadata; a version-specific source folder should be read as the compatibility target for that project, rather than assuming one Forge artifact covers the whole range.
 
@@ -74,7 +79,7 @@ Trace the change in this order:
 1. Loader metadata registers `custom-fov.mixins.json`.
 2. The mixin configuration selects the loader/version-appropriate options mixin.
 3. `MixinOptions` or `MixinGameOptions` targets the constructor that creates the FOV option.
-4. `@ModifyConstant` replaces `110` with `200`.
+4. `@ModifyConstant` replaces `30` with `1` and `110` with `200`.
 5. Minecraft's existing FOV slider exposes the resulting range.
 
 No separate config model, settings screen, persistence layer, or game-state mutation is involved.

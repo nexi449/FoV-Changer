@@ -1,0 +1,82 @@
+buildscript {
+	repositories {
+		maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+		mavenCentral()
+	}
+	dependencies {
+		classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+	}
+}
+
+plugins {
+	id 'net.minecraftforge.gradle' version '[6.0.54,6.2)'
+}
+
+apply plugin: 'org.spongepowered.mixin'
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.output.resourcesDir =
+		sourceSets.main.java.destinationDirectory.get().asFile
+
+minecraft {
+	mappings channel: 'official', version: project.minecraft_version
+
+	runs {
+		configureEach {
+			workingDirectory project.file('run')
+
+			mods {
+				"${project.mod_id}" {
+					source sourceSets.main
+				}
+			}
+		}
+
+		client {}
+	}
+}
+
+repositories {
+	maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
+	annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+mixin {
+	add sourceSets.main, 'custom-fov.refmap.json'
+	config 'custom-fov.mixins.json'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('META-INF/mods.toml') {
+		expand 'version': project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 21
+}
+
+jar {
+	manifest {
+		attributes 'MixinConfigs': 'custom-fov.mixins.json'
+	}
+	from("$buildDir/tmp/compileJava/custom-fov.refmap.json")
+	from(rootProject.file('..\\..\\LICENSE')) {
+		rename { "LICENSE-${project.base.archivesName.get()}" }
+	}
+}

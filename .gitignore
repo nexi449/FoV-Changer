@@ -3,6 +3,9 @@
 !LICENSE
 !.readthedocs.yaml
 !mkdocs.yml
+!.github/
+!.github/workflows/
+!.github/workflows/publish-modrinth.yml
 
 !docs/
 !docs/**
@@ -10,22 +13,35 @@
 !Fov-changer-Fabric/
 !Fov-changer-Fabric/src/
 !Fov-changer-Fabric/src/**
+!Fov-changer-Fabric/build.gradle
+!Fov-changer-Fabric/gradle.properties
+!Fov-changer-Fabric/settings.gradle
 Fov-changer-Fabric/LICENSE
 Fov-changer-Fabric/.gitignore
 
 !Fov-changer-Quilt/
 !Fov-changer-Quilt/src/
 !Fov-changer-Quilt/src/**
+!Fov-changer-Quilt/build.gradle
+!Fov-changer-Quilt/gradle.properties
+!Fov-changer-Quilt/settings.gradle
 Fov-changer-Quilt/LICENSE
 Fov-changer-Quilt/.gitignore
 
 !Fov-changer-NeoForge/
 !Fov-changer-NeoForge/src/
 !Fov-changer-NeoForge/src/**
+!Fov-changer-NeoForge/build.gradle
+!Fov-changer-NeoForge/gradle.properties
+!Fov-changer-NeoForge/settings.gradle
 Fov-changer-NeoForge/LICENSE
 Fov-changer-NeoForge/.gitignore
 
 !Fov-changer-Forge/
+!Fov-changer-Forge/*/
+!Fov-changer-Forge/*/build.gradle
+!Fov-changer-Forge/*/gradle.properties
+!Fov-changer-Forge/*/settings.gradle
 !Fov-changer-Forge/1.21.1/
 !Fov-changer-Forge/1.21.1/src/
 !Fov-changer-Forge/1.21.1/src/**
@@ -71,3 +87,9 @@ Fov-changer-NeoForge/.gitignore
 !Fov-changer-Forge/26.3/
 !Fov-changer-Forge/26.3/src/
 !Fov-changer-Forge/26.3/src/**
+!Fov-changer-Forge/26.4/
+!Fov-changer-Forge/26.4/src/
+!Fov-changer-Forge/26.4/src/**
+!Fov-changer-Forge/26.4.1/
+!Fov-changer-Forge/26.4.1/src/
+!Fov-changer-Forge/26.4.1/src/**
