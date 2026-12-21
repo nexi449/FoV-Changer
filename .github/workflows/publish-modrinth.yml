@@ -259,6 +259,7 @@ jobs:
           set -euo pipefail
           versions_file="$RUNNER_TEMP/modrinth-versions.json"
           curl --fail-with-body --silent --show-error \
+            -H "User-Agent: nexi449/FoV-Changer/2.1.3" \
             -H "Authorization: ${MODRINTH_TOKEN}" \
             https://api.modrinth.com/v2/project/HS2YOpIX/version \
             -o "$versions_file"
@@ -272,6 +273,7 @@ jobs:
             [ -n "$version_id" ] || continue
             curl --fail-with-body --silent --show-error \
               -X DELETE \
+              -H "User-Agent: nexi449/FoV-Changer/2.1.3" \
               -H "Authorization: ${MODRINTH_TOKEN}" \
               "https://api.modrinth.com/v2/version/${version_id}" \
               -o /dev/null
