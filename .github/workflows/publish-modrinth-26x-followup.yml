@@ -1,0 +1,77 @@
+name: Publish 26.4 loader builds
+
+on:
+  push:
+    tags:
+      - "publish-2.1.3-26x"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - project: Fov-changer-Fabric/26x
+            loader: fabric
+            minecraft: "26.4"
+            java: 25
+          - project: Fov-changer-Fabric/26x
+            loader: fabric
+            minecraft: "26.4.1"
+            java: 25
+          - project: Fov-changer-NeoForge/26x
+            loader: neoforge
+            minecraft: "26.4"
+            neo_version: "26.4.0.25-beta"
+            java: 25
+          - project: Fov-changer-NeoForge/26x
+            loader: neoforge
+            minecraft: "26.4.1"
+            neo_version: "26.4.1.4-beta"
+            java: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: ${{ matrix.java }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.0"
+
+      - name: Build mod
+        working-directory: ${{ matrix.project }}
+        shell: bash
+        run: |
+          VERSION="2.1.3"
+          echo "RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
+          gradle_args=("-Pmod_version=$VERSION" "-Pminecraft_version=${{ matrix.minecraft }}")
+          if [ -n "${{ matrix.neo_version }}" ]; then
+            gradle_args+=("-Pneo_version=${{ matrix.neo_version }}")
+          fi
+          gradle build "${gradle_args[@]}"
+
+      - name: Publish to Modrinth
+        uses: Kira-NT/mc-publish@v3
+        with:
+          files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          modrinth-id: HS2YOpIX
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          name: Fov-Changer ${{ env.RELEASE_VERSION }} (${{ matrix.loader }} / Minecraft ${{ matrix.minecraft }})
+          version: ${{ env.RELEASE_VERSION }}+${{ matrix.loader }}-${{ matrix.minecraft }}
+          version-type: release
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.minecraft }}
+          changelog: |
+            Adds Minecraft 26.4 and 26.4.1 support for Fabric and NeoForge.
+            The FOV range is 1 to 200.

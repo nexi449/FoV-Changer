@@ -39,7 +39,7 @@ The injections target the constructor (`<init>`). Mixin finds the integer consta
 
 Each loader project supplies its own metadata and entrypoint conventions:
 
-- **Fabric** declares `me.damon.CustomFov` as a main entrypoint. Its initializer logs that the mod is initializing. `fabric.mod.json` registers `custom-fov.mixins.json`.
+- **Fabric** declares `me.damon.CustomFov` as a main entrypoint in the earlier-version project. Its initializer logs that the mod is initializing. `fabric.mod.json` registers `custom-fov.mixins.json`.
 - **Quilt** declares the mod and its dependencies in `quilt.mod.json`; that metadata names `custom-fov.mixins.json`. Its implementation consists of the loader-independent options mixins.
 - **NeoForge** has a `@Mod("custom_fov")` entrypoint class and declares the mixin in `neoforge.mods.toml`.
 - **Forge** has a Forge entrypoint class and client mixin configuration. The version-specific project metadata uses `META-INF/mods.toml`.
@@ -50,9 +50,9 @@ Loader entrypoints are integration points, not where the FOV range is changed. T
 
 The `custom-fov.mixins.json` configuration identifies the `me.damon.mixin` package and lists the options mixins. Forge's configuration uses the `client` list explicitly; Fabric and Quilt register their client options targets through their loader-specific mixin metadata and client-only Minecraft classes. `required: true` makes the configuration required, and `defaultRequire: 1` requires at least one matching injection point for each injector.
 
-The project targets differ in naming and mapping conventions. Fabric and Quilt register both the Yarn-named `GameOptions` mixin and a string-named Mojang `Options` mixin. The latter and the NeoForge mixin use `@Pseudo` plus a string target, so Mixin can resolve the target at runtime without requiring that exact name to be resolvable in the compile-time mappings. Forge versions use `Options.class` directly. These are loader/mapping adaptations of the same intended injection, not separate FOV features.
+The project targets differ in naming and mapping conventions. Earlier Fabric and Quilt builds register both the Yarn-named `GameOptions` mixin and a string-named Mojang `Options` mixin. The 26.x Fabric build compiles the mapping-independent mixin against the loader's Mixin API and registers only the string-named `Options` target with remapping disabled. The NeoForge mixin uses the same string target, while Forge versions use `Options.class` directly. These are loader/mapping adaptations of the same intended injection, not separate FOV features.
 
-The Java compatibility level is declared in the Fabric/Quilt configuration and the Forge 1.21.1 configuration. The 26.x Forge configuration uses its modern Forge Gradle integration and does not declare that older-style refmap entry. These details affect how the Mixin target is resolved; they do not alter the returned FOV maximum.
+The Java compatibility level is declared in the earlier Fabric/Quilt configuration and the Forge 1.21.1 configuration. The 26.x builds use Java 25. These details affect class compatibility and Mixin target resolution; they do not alter the returned FOV maximum.
 
 ## Forge version layout
 
@@ -64,7 +64,7 @@ Forge has separate projects for each supported game version because Forge and Mi
 
 There is no Forge project for Minecraft `1.21.2` in the project. Each Forge version directory carries its own source and exact Minecraft/Forge dependency metadata; a version-specific source folder should be read as the compatibility target for that project, rather than assuming one Forge artifact covers the whole range.
 
-Fabric and Quilt metadata declare a broad Minecraft range, while their project dependencies and source use a specific mapping/API baseline. Treat the game-version labels of the particular published artifact as authoritative; a metadata range alone does not demonstrate that every intermediate game version has been tested.
+The 26.x Fabric and NeoForge builds are separate projects under each loader's `26x` directory. They build separately for 26.4 and 26.4.1 and package version-specific loader metadata. Quilt does not currently list either game version as stable in its official game metadata. Treat the game-version labels of the published artifact as authoritative; a metadata range alone does not demonstrate that every intermediate game version has been tested.
 
 ## Runtime constraints and failure modes
 

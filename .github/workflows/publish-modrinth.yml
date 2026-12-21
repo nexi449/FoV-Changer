@@ -116,6 +116,28 @@ jobs:
             minecraft: "26.4.1"
             java: 25
             gradle: "9.3.0"
+          - project: Fov-changer-Fabric/26x
+            loader: fabric
+            minecraft: "26.4"
+            java: 25
+            gradle: "9.9.0"
+          - project: Fov-changer-Fabric/26x
+            loader: fabric
+            minecraft: "26.4.1"
+            java: 25
+            gradle: "9.9.0"
+          - project: Fov-changer-NeoForge/26x
+            loader: neoforge
+            minecraft: "26.4"
+            neo_version: "26.4.0.25-beta"
+            java: 25
+            gradle: "9.9.0"
+          - project: Fov-changer-NeoForge/26x
+            loader: neoforge
+            minecraft: "26.4.1"
+            neo_version: "26.4.1.4-beta"
+            java: 25
+            gradle: "9.9.0"
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -137,7 +159,11 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           echo "RELEASE_VERSION=$VERSION" >> "$GITHUB_ENV"
-          gradle build "-Pmod_version=$VERSION"
+          gradle_args=("-Pmod_version=$VERSION" "-Pminecraft_version=${{ matrix.minecraft }}")
+          if [ -n "${{ matrix.neo_version }}" ]; then
+            gradle_args+=("-Pneo_version=${{ matrix.neo_version }}")
+          fi
+          gradle build "${gradle_args[@]}"
 
       - name: Publish to Modrinth
         uses: Kira-NT/mc-publish@v3
@@ -152,4 +178,4 @@ jobs:
           game-versions: ${{ matrix.minecraft }}
           changelog: |
             FOV range now supports values from 1 to 200.
-            Adds dedicated Forge builds for Minecraft 26.4 and 26.4.1.
+            Adds dedicated builds for Minecraft 26.4 and 26.4.1.

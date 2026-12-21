@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "custom-fov",
+	"version": "${version}",
+	"name": "Fov-Changer",
+	"description": "Increase the FOV range from 1 to 200.",
+	"authors": [
+		"Damon"
+	],
+	"license": "All Rights Reserved",
+	"icon": "assets/custom-fov/icon.png",
+	"environment": "client",
+	"mixins": [
+		"custom-fov.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_version}",
+		"java": ">=25"
+	}
+}

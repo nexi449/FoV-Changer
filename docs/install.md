@@ -7,11 +7,11 @@ Install the file for both your Minecraft version and your mod loader. Loader-spe
 | Loader | Versions represented in this project |
 | --- | --- |
 | Forge | 1.21.1, 1.21.3–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, and 26.3 |
-| NeoForge | 1.21.1 |
-| Fabric | The project metadata declares 1.21.1–26.3; check the selected release's game-version labels |
-| Quilt | The project metadata declares 1.21.1–26.3; check the selected release's game-version labels |
+| NeoForge | 1.21.1, 26.4, and 26.4.1 |
+| Fabric | 1.21.1, 26.4, and 26.4.1 |
+| Quilt | 1.21.1; Quilt has not yet marked 26.4 or 26.4.1 as stable |
 
-There is no Forge project for Minecraft 1.21.2. For Fabric and Quilt, the metadata range is not a substitute for checking the version labels on a published release.
+There is no Forge project for Minecraft 1.21.2. Always check the selected release's game-version labels before installing.
 
 Download the release from [Modrinth](https://modrinth.com/mod/fov-changer). Confirm the loader and Minecraft version listed for that file before installing it.
 

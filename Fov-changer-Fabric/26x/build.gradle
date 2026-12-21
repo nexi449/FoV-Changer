@@ -1,0 +1,56 @@
+plugins {
+	id 'java-library'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+sourceSets.main.java.srcDirs = ['../src/main/java']
+sourceSets.main.java.exclude 'me/damon/mixin/MixinGameOptions.java', 'me/damon/CustomFov.java'
+sourceSets.main.resources.setSrcDirs([])
+
+repositories {
+	maven {
+		name = 'Fabric'
+		url = 'https://maven.fabricmc.net/'
+	}
+	mavenCentral()
+}
+
+dependencies {
+	compileOnly 'net.fabricmc:sponge-mixin:0.12.5+mixin.0.8.5'
+}
+
+processResources {
+	inputs.property "version", project.version
+	inputs.property "minecraft_version", project.minecraft_version
+
+	from('../src/main/resources') {
+		exclude 'fabric.mod.json', 'custom-fov.mixins.json'
+	}
+	from('src/main/resources')
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version, "minecraft_version": project.minecraft_version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("../../LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}

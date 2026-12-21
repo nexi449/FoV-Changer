@@ -6,6 +6,7 @@
 !.github/
 !.github/workflows/
 !.github/workflows/publish-modrinth.yml
+!.github/workflows/publish-modrinth-26x-followup.yml
 
 !docs/
 !docs/**
@@ -18,6 +19,14 @@
 !Fov-changer-Fabric/settings.gradle
 Fov-changer-Fabric/LICENSE
 Fov-changer-Fabric/.gitignore
+!Fov-changer-Fabric/26x/
+!Fov-changer-Fabric/26x/build.gradle
+!Fov-changer-Fabric/26x/gradle.properties
+!Fov-changer-Fabric/26x/settings.gradle
+!Fov-changer-Fabric/26x/src/
+!Fov-changer-Fabric/26x/src/main/
+!Fov-changer-Fabric/26x/src/main/resources/
+!Fov-changer-Fabric/26x/src/main/resources/*.json
 
 !Fov-changer-Quilt/
 !Fov-changer-Quilt/src/
@@ -27,7 +36,6 @@ Fov-changer-Fabric/.gitignore
 !Fov-changer-Quilt/settings.gradle
 Fov-changer-Quilt/LICENSE
 Fov-changer-Quilt/.gitignore
-
 !Fov-changer-NeoForge/
 !Fov-changer-NeoForge/src/
 !Fov-changer-NeoForge/src/**
@@ -36,6 +44,16 @@ Fov-changer-Quilt/.gitignore
 !Fov-changer-NeoForge/settings.gradle
 Fov-changer-NeoForge/LICENSE
 Fov-changer-NeoForge/.gitignore
+!Fov-changer-NeoForge/26x/
+!Fov-changer-NeoForge/26x/build.gradle
+!Fov-changer-NeoForge/26x/gradle.properties
+!Fov-changer-NeoForge/26x/settings.gradle
+!Fov-changer-NeoForge/26x/src/
+!Fov-changer-NeoForge/26x/src/main/
+!Fov-changer-NeoForge/26x/src/main/resources/
+!Fov-changer-NeoForge/26x/src/main/resources/META-INF/
+!Fov-changer-NeoForge/26x/src/main/resources/META-INF/neoforge.mods.toml
+!Fov-changer-NeoForge/26x/src/main/resources/*.json
 
 !Fov-changer-Forge/
 !Fov-changer-Forge/*/
