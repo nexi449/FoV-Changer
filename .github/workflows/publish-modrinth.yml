@@ -257,11 +257,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error \
-            -H "Authorization: ${MODRINTH_TOKEN}" \
-            https://api.modrinth.com/v2/user \
-            -o /dev/null
-
           versions_file="$RUNNER_TEMP/modrinth-versions.json"
           curl --fail-with-body --silent --show-error \
             -H "Authorization: ${MODRINTH_TOKEN}" \
