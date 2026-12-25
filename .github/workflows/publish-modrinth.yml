@@ -281,7 +281,5 @@ jobs:
           game-versions: ${{ matrix.game_versions || matrix.minecraft }}
           modrinth-unfeature-mode: none
           changelog: |
-            Fixed duplicate Fabric FOV mixin application and improved startup compatibility when Minecraft changes the targeted FOV constants.
-            The FOV range remains 1 to 200 when the target is available.
-            Includes the supported Minecraft version tags from 2.1.3. Quilt remains tagged through 26.3; it does not have a 26.4 or 26.4.1 build.
-            Dedicated Forge, Fabric, and NeoForge builds support Minecraft 26.4 and 26.4.1.
+            Fixed a crash on Minecraft 1.21.11 where changing the FOV range also corrupted key bindings, causing options loading and the Controls screen to fail.
+            The FOV range remains 1 to 200.
