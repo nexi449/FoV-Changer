@@ -7,12 +7,12 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
 @Mixin(Options.class)
 public class MixinOptions {
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 30))
+	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 30), require = 0)
 	private int minFovValueHook(int constant) {
 		return 1;
 	}
 
-	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 110))
+	@ModifyConstant(method = "<init>", constant = @Constant(intValue = 110), require = 0)
 	private int maxFovValueHook(int constant) {
 		return 200;
 	}
