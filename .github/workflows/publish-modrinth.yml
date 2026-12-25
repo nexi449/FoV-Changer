@@ -279,6 +279,7 @@ jobs:
           version-type: release
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.game_versions || matrix.minecraft }}
+          modrinth-unfeature-mode: none
           changelog: |
             Fixed duplicate Fabric FOV mixin application and improved startup compatibility when Minecraft changes the targeted FOV constants.
             The FOV range remains 1 to 200 when the target is available.
