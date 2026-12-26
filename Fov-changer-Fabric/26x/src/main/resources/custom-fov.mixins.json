@@ -2,7 +2,7 @@
 	"required": true,
 	"package": "me.damon.mixin",
 	"mixins": [
-		"MixinOptions"
+		"MixinOptions26x"
 	],
 	"injectors": {
 		"defaultRequire": 1

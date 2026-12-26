@@ -25,6 +25,8 @@ Fov-changer-Fabric/.gitignore
 !Fov-changer-Fabric/26x/settings.gradle
 !Fov-changer-Fabric/26x/src/
 !Fov-changer-Fabric/26x/src/main/
+!Fov-changer-Fabric/26x/src/main/java/
+!Fov-changer-Fabric/26x/src/main/java/**
 !Fov-changer-Fabric/26x/src/main/resources/
 !Fov-changer-Fabric/26x/src/main/resources/*.json
 

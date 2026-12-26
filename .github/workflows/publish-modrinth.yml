@@ -25,7 +25,7 @@ jobs:
                 "project": "Fov-changer-Fabric",
                 "loader": "fabric",
                 "minecraft": "1.21.1",
-                "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11\n26.1\n26.1.1\n26.1.2\n26.2\n26.3",
+                "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11\n26.1\n26.1.1\n26.1.2\n26.2",
                 "java": 21,
                 "gradle": "8.11.1"
               },
@@ -167,6 +167,13 @@ jobs:
               {
                 "project": "Fov-changer-Fabric/26x",
                 "loader": "fabric",
+                "minecraft": "26.3",
+                "java": 25,
+                "gradle": "9.9.0"
+              },
+              {
+                "project": "Fov-changer-Fabric/26x",
+                "loader": "fabric",
                 "minecraft": "26.4",
                 "java": 25,
                 "gradle": "9.9.0"
@@ -197,7 +204,12 @@ jobs:
             ]
           }
           JSON
-          echo "matrix=$(jq -c . "$RUNNER_TEMP/release-matrix.json")" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_NAME" == "v2.1.6" ]]; then
+            matrix="$(jq -c '{include: [.include[] | select(.project == "Fov-changer-Fabric/26x" and (.minecraft == "26.3" or .minecraft == "26.4" or .minecraft == "26.4.1"))]}' "$RUNNER_TEMP/release-matrix.json")"
+          else
+            matrix="$(jq -c . "$RUNNER_TEMP/release-matrix.json")"
+          fi
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   build:
     needs: release-matrix
@@ -281,5 +293,5 @@ jobs:
           game-versions: ${{ matrix.game_versions || matrix.minecraft }}
           modrinth-unfeature-mode: none
           changelog: |
-            Fixed a crash on Minecraft 1.21.11 where changing the FOV range also corrupted key bindings, causing options loading and the Controls screen to fail.
+            Fixed the Fabric FOV mixin for Minecraft 26.3 and added dedicated Fabric builds for Minecraft 26.4 and 26.4.1.
             The FOV range remains 1 to 200.
